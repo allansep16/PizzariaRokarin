@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
+const { initializeDatabase } = require('./db-init');
 const produtosRoutes = require('./routes/produtos');
 const pedidosRoutes = require('./routes/pedidos');
 
@@ -18,6 +19,11 @@ app.get('/', (req, res) => {
 app.use('/api/produtos', produtosRoutes);
 app.use('/api/pedidos', pedidosRoutes);
 
-app.listen(PORT, () => {
-  console.log(`🍕 Servidor rodando em http://localhost:${PORT}`);
-});
+async function startServer() {
+  await initializeDatabase();
+  app.listen(PORT, () => {
+    console.log(`🍕 Servidor rodando em http://localhost:${PORT}`);
+  });
+}
+
+startServer();
