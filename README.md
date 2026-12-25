@@ -1,5 +1,7 @@
 # Pizzaria Rokarin — Sistema de Pedidos Online
 
+![Tela do projeto](screenshot.png)
+
 Projeto de extensão universitária: sistema completo desenvolvido para ajudar uma
 pizzaria de bairro sem verba para desenvolver um site próprio.
 
